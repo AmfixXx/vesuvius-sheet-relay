@@ -2,6 +2,25 @@
 
 **Take a TIFXYZ sheet into an OBJ viewer and recover its complete cells from the original OBJ.** Sheet Relay simplifies the mesh where the surface allows it. It keeps holes open, carries the original raster frame in a comment and includes a reader that recovers cells along the outer boundary and around holes.
 
+## Version 1.1 · Protect contacts or update an existing copy
+
+Two parts of a sheet can be closer than the permitted coordinate error. Simplifying either one can create or erase an intersection even when every grid cell survives. The optional [contact workflow](CONTACTS.md) checks the written OBJ and the grid recovered from it. The original `relay.py` commands and file format remain unchanged.
+
+| What the recipient needs | What to send |
+|---|---|
+| A working master, original metadata or a grid they can convert locally | The original TIFXYZ. It was the smallest complete starting point in the six-surface comparison. |
+| A ready-to-view OBJ that preserves the measured contacts | A protected export, or an ordinary export if it already passes the checks. |
+| An updated grid from a Relay OBJ and its unchanged restoration already on hand | A small correction or a confirmation that the grid passes. This leaves the original OBJ unchanged. |
+| Every original XYZ sample from that existing copy | A lossless XYZ sidecar. The output gets a new identity. |
+
+On six complete surfaces from PHerc.0139 and PHerc.0814, ordinary export changed 43 contact pairs across three surfaces. Protected export changed **zero** in these checks. Its six deliveries took **13.83% fewer bytes** than using ordinary OBJ where it passed and full OBJ elsewhere. The measured local stages took **48.15 s vs 29.99 s**. All gains in contact preservation came from PHerc.0139.
+
+![Contact changes on each surface and delivery sizes for four routes](figures/contacts.png)
+
+Try a CPU-only update with `python demo_contacts.py contact-example` after installing the base requirements. [Run the protected export](CONTACTS.md) · [See the six-surface comparison](CONTACT_BENCHMARK.md) · [Original 1.0 snapshot](https://github.com/AmfixXx/vesuvius-sheet-relay/tree/4d781a534a7795f93c118079d0218f60d12fbd97)
+
+## Original round-trip benchmark
+
 On four public PHerc.1667 patches, the OBJ files went from **2,178 MB to 742 MB**. The Relay reader recovered **8,999,001 of 8,999,001 complete cells**. The largest displacement measured on the four meshes was under half a voxel at the same UV position. Keep the source files. The process is lossy in XYZ and discards vertices outside every complete cell.
 
 ![File sizes and lost or added cells for all four PHerc.1667 patches](figures/comparison.png)
@@ -52,7 +71,7 @@ Use the same input for scale and no extra UV downsampling. The optional check co
 
 This is for exchanging surface geometry at known UV addresses while keeping intentional gaps. It can save transferring a dense OBJ and avoid reintroducing a bridge or losing an edge solely through raster coverage. If a smaller rough preview is all you need, the native stride-two output was smaller and faster to export. For exact original XYZ, isolated samples, a working master or edits made by another application, keep the original TIFXYZ.
 
-The result measures agreement with the supplied triangle surface. It does not establish that the source follows the correct sheet, prevent new 3D intersections, bound changes to normals or ink predictions, or certify an edited mesh. This is a standalone CLI. There is no patch to VC3D's GUI, SLIM or its renderer.
+The original round-trip test measures agreement with the supplied triangle surface. Ordinary export alone can change 3D intersections. The optional checks cover specific contact tests on the original and restored geometry. Neither workflow establishes sheet identity, bounds changes to normals or ink predictions, or certifies an edited mesh. This is a standalone CLI. There is no patch to VC3D's GUI, SLIM or its renderer.
 
 [Reproduce the measurements](BENCHMARK.md) · [Geometry and precision](METHOD.md) · [All measured rows](results.csv) · [MIT license](LICENSE)
 
